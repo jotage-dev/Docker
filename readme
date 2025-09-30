@@ -1,0 +1,43 @@
+# Superset + PostgreSQL - Ambiente Docker
+# 
+# Este projeto configura o Apache Superset com PostgreSQL usando Docker e Docker Compose.
+# Inclui configuração do banco, volumes e imagem customizada do Superset.
+#
+# Estrutura do projeto:
+# ├─ Dockerfile.superset      # Imagem customizada do Superset
+# ├─ docker-compose.yml       # Configuração dos containers
+# ├─ dw_backup.sql            # Dump opcional do banco de dados
+#
+# Requisitos:
+# - Docker: https://docs.docker.com/get-docker/
+# - Docker Compose: https://docs.docker.com/compose/install/
+#
+# Passo 1 - Construir os containers:
+# docker-compose build --no-cache
+#
+# Passo 2 - Subir os containers:
+# docker-compose up -d
+# PostgreSQL: porta 5432
+# Superset: porta 8088
+#
+# Passo 3 - Restaurar dados do banco (opcional):
+# docker exec -i dw_postgres_superset psql -U admin -d dw < dw_backup.sql
+#
+# Passo 4 - Acessar o Superset:
+# http://localhost:8088
+# Criar usuário admin (se necessário):
+# docker exec -it superset superset fab create-admin
+#
+# Passo 5 - Parar os containers:
+# docker-compose down
+# Para remover também os volumes:
+# docker-compose down -v
+#
+# Observações:
+# - Volumes:
+#   - postgres_data → armazena os dados do PostgreSQL
+#   - superset_home → armazena arquivos do Superset (uploads, logs)
+# - Na primeira inicialização, o Superset pode demorar para subir.
+# - Para atualizar o Superset ou dependências:
+#   docker-compose build --no-cache
+#   docker-compose up -d
