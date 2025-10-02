@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<loginIdentityProviders>
+    <identityProviders>
+        <provider>
+            <identifier>single-user-provider</identifier>
+            <class>org.apache.nifi.authentication.single.user.SingleUserProvider</class>
+            <property name="Username">admin</property>
+            <property name="Password">admin123</property>
+        </provider>
+    </identityProviders>
+</loginIdentityProviders>

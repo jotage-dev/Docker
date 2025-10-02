@@ -1,0 +1,29 @@
+name: 'pipeline'
+version: '1.0.0'
+
+profile: 'pipeline'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Configurando seeds
+seeds:
+  pipeline:
+    dados:
+      file: "dados.csv"
+      header: true
+      # materialização como tabela ao carregar seed
+      +schema: "public"
+
+# Configurando models
+models:
+  pipeline:
+    +materialized: table   # por padrão, todos os modelos serão tabelas

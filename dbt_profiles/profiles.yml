@@ -1,0 +1,12 @@
+pipeline:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: admin
+      password: admin
+      port: 5432
+      dbname: dw
+      schema: public
+      threads: 1

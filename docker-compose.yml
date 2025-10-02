@@ -43,6 +43,47 @@ services:
       "
     restart: unless-stopped
 
+  airflow:
+    image: apache/airflow:2.7.1
+    container_name: airflow
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__SQL_ALCHEMY_CONN: postgresql+psycopg2://admin:admin@postgres:5432/dw
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      _PIP_ADDITIONAL_REQUIREMENTS: "apache-airflow-providers-postgres"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+    command: >
+      bash -c "
+      airflow db init &&
+      airflow users create --username admin --password admin --firstname João --lastname Magalhães --role Admin --email joao@email.com ||
+      echo 'Usuário já existe' &&
+      airflow scheduler &
+      exec airflow webserver
+      "
+    restart: unless-stopped
+
+  dbt:
+    image: python:3.11
+    container_name: dbt
+    working_dir: /usr/app
+    volumes:
+      - ./meu_projeto_dbt/pipeline:/usr/app
+      - ./dbt_profiles:/root/.dbt
+    depends_on:
+      - postgres
+    command: >
+      bash -c "
+      pip install --no-cache-dir dbt-postgres &&
+      tail -f /dev/null
+      "
+    restart: unless-stopped
+
 volumes:
   postgres_data:
   superset_home:

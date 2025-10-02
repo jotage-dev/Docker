@@ -6,7 +6,6 @@ RUN apt-get update && \
     apt-get install -y netcat-openbsd libpq-dev gcc curl && \
     rm -rf /var/lib/apt/lists/*
 
-# Instala pip no venv e os drivers
 RUN /app/.venv/bin/python -m ensurepip && \
     /app/.venv/bin/python -m pip install --no-cache-dir --upgrade pip && \
     /app/.venv/bin/python -m pip install --no-cache-dir psycopg2-binary gevent pillow
